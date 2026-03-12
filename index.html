@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haz Pelamin | Bespoke Wedding Decoration Penang</title>
+    <meta name="description"
+        content="Haz Pelamin offers exquisite, bespoke wedding decoration services in Penang, Malaysia. From garden florals to grand ballroom setups.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ===== HERO SLIDER ===== */
+        .hero-slider {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #121212 15%, rgba(18, 18, 18, 0.3) 50%, rgba(18, 18, 18, 0.6) 100%);
+        }
+
+        .hero-content {
+            position: absolute;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 10;
+            width: 90%;
+            max-width: 800px;
+        }
+
+        .slide-counter {
+            position: absolute;
+            bottom: 3rem;
+            right: 3rem;
+            z-index: 10;
+            display: flex;
+            gap: 8px;
+        }
+
+        .slide-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .slide-dot.active {
+            background: #D4AF37;
+            width: 24px;
+            border-radius: 3px;
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ===== GALLERY FILTER ===== */
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1px solid #333;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            background: transparent;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: #D4AF37;
+            color: #D4AF37;
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            aspect-ratio: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+            filter: brightness(0.9);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+            filter: brightness(1);
+        }
+
+        .gallery-item .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(18, 18, 18, 0);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.4s;
+        }
+
+        .gallery-item:hover .overlay {
+            background: rgba(18, 18, 18, 0.5);
+        }
+
+        .gallery-item .overlay-text {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s;
+            color: white;
+            text-align: center;
+        }
+
+        .gallery-item:hover .overlay-text {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-item.hidden {
+            display: none;
+        }
+
+        /* ===== LIGHTBOX ===== */
+        #lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        #lightbox.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        #lightbox img {
+            max-height: 85vh;
+            max-width: 90vw;
+            object-fit: contain;
+            border: 1px solid #333;
+        }
+
+        #lightbox-caption {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #D4AF37;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .lb-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 1rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: background 0.3s;
+        }
+
+        .lb-nav:hover {
+            background: rgba(212, 175, 55, 0.3);
+        }
+
+        #lb-prev {
+            left: 1rem;
+        }
+
+        #lb-next {
+            right: 1rem;
+        }
+
+        #lb-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            padding: 0.5rem 1rem;
+            border: 1px solid #333;
+        }
+
+        /* ===== STATS COUNTER ===== */
+        .stat-number {
+            font-size: 3.5rem;
+            font-family: 'Playfair Display', serif;
+            color: #D4AF37;
+            line-height: 1;
+        }
+
+        /* ===== PROCESS TIMELINE ===== */
+        .process-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, #D4AF37, transparent);
+        }
+
+        .process-step {
+            position: relative;
+            padding: 2rem;
+        }
+
+        .process-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #D4AF37;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: calc(50% - 6px);
+            z-index: 2;
+        }
+
+        .process-dot::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* ===== THEME BADGES ===== */
+        .theme-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-radius: 2px;
+        }
+
+        /* ===== PARALLAX QUOTE ===== */
+        .parallax-quote {
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* ===== MOBILE NAV ===== */
+        #mobile-menu {
+            display: none;
+        }
+
+        #mobile-menu.open {
+            display: block;
+        }
+
+        /* ===== SMOOTH SCROLL ===== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (max-width: 768px) {
+            .process-line {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-[#121212] font-['Lato']">
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500" style="background: transparent;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#"
+                    class="text-2xl font-serif text-[#D4AF37] tracking-widest hover:opacity-80 transition-opacity"
+                    style="font-family: 'Playfair Display', serif;">HAZ PELAMIN</a>
+                <div class="hidden md:flex items-baseline space-x-8">
+                    <a href="#gallery"
+                        class="text-xs text-gray-300 hover:text-[#D4AF37] uppercase tracking-widest transition-colors">Gallery</a>
+                    <a href="#process"
+                        class="text-xs text-gray-300 hover:text-[#D4AF37] uppercase tracking-widest transition-colors">Our
+                        Process</a>
+                    <a href="#themes"
+                        class="text-xs text-gray-300 hover:text-[#D4AF37] uppercase tracking-widest transition-colors">Themes</a>
+                    <a href="#journal"
+                        class="text-xs text-gray-300 hover:text-[#D4AF37] uppercase tracking-widest transition-colors">Journal</a>
+                    <a href="https://wa.me/message/7575W2QSAYUNE1" target="_blank"
+                        class="px-6 py-2 border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black transition-all text-xs uppercase tracking-widest"
+                        style="font-family:'Playfair Display',serif;">Book Now</a>
+                </div>
+                <button id="menu-toggle" class="md:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="bg-[#1A1A1A] border-t border-[#333] px-6 py-4 space-y-4">
+            <a href="#gallery" class="block text-xs text-gray-300 uppercase tracking-widest">Gallery</a>
+            <a href="#process" class="block text-xs text-gray-300 uppercase tracking-widest">Our Process</a>
+            <a href="#themes" class="block text-xs text-gray-300 uppercase tracking-widest">Themes</a>
+            <a href="https://wa.me/message/7575W2QSAYUNE1" target="_blank"
+                class="block text-xs text-[#D4AF37] uppercase tracking-widest">Book Now</a>
+        </div>
+    </nav>
+
+    <!-- ===== HERO CINEMATIC SLIDER ===== -->
+    <section class="hero-slider">
+        <div class="hero-slide active" style="background-image:url('images/photo-03.png')"></div>
+        <div class="hero-slide" style="background-image:url('images/photo-15.png')"></div>
+        <div class="hero-slide" style="background-image:url('images/photo-22.jpg')"></div>
+        <div class="hero-slide" style="background-image:url('images/photo-08.png')"></div>
+        <div class="hero-slide" style="background-image:url('images/photo-30.jpg')"></div>
+
+        <div class="hero-content">
+            <p class="text-[#D4AF37] text-xs uppercase tracking-[0.4em] mb-6 reveal">Penang's Premier Wedding Stylists
+            </p>
+            <h1 class="text-5xl md:text-7xl font-serif text-white leading-tight mb-6 reveal"
+                style="font-family:'Playfair Display',serif;">
+                Where Dreams<br>Become <span class="italic text-[#D4AF37]">Reality</span>
+            </h1>
+            <p class="text-gray-400 text-base font-light max-w-xl mx-auto mb-10 reveal">Bespoke wedding decoration
+                crafted with passion, artistry, and an uncompromising eye for elegance.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 reveal">
+                <a href="#gallery" class="btn-gold px-10 py-4 text-xs tracking-widest">View Our Work</a>
+                <a href="https://wa.me/message/7575W2QSAYUNE1" target="_blank"
+                    class="px-10 py-4 text-xs tracking-widest border border-white text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">Book
+                    Consultation</a>
+            </div>
+        </div>
+
+        <div class="slide-counter">
+            <div class="slide-dot active" onclick="goToSlide(0)"></div>
+            <div class="slide-dot" onclick="goToSlide(1)"></div>
+            <div class="slide-dot" onclick="goToSlide(2)"></div>
+            <div class="slide-dot" onclick="goToSlide(3)"></div>
+            <div class="slide-dot" onclick="goToSlide(4)"></div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div
+            class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-[10px] text-gray-500 uppercase tracking-widest">Scroll</span>
+            <svg class="w-4 h-4 text-[#D4AF37]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- ===== ANIMATED STATS ===== -->
+    <section class="py-20 bg-[#0f0f0f] border-y border-[#222]">
+        <div class="max-w-5xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+            <div class="reveal">
+                <div class="stat-number" data-target="150">0</div>
+                <p class="text-gray-500 text-xs uppercase tracking-widest mt-3">Weddings Delivered</p>
+            </div>
+            <div class="reveal">
+                <div class="stat-number" data-target="8">0</div>
+                <p class="text-gray-500 text-xs uppercase tracking-widest mt-3">Years of Experience</p>
+            </div>
+            <div class="reveal">
+                <div class="stat-number" data-target="6">0</div>
+                <p class="text-gray-500 text-xs uppercase tracking-widest mt-3">Signature Themes</p>
+            </div>
+            <div class="reveal">
+                <div class="stat-number" data-target="100">0</div>
+                <p class="text-gray-500 text-xs uppercase tracking-widest mt-3">Client Satisfaction %</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== INTERACTIVE GALLERY ===== -->
+    <section id="gallery" class="py-24 bg-[#121212]">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <p class="text-[#D4AF37] text-xs uppercase tracking-[0.3em] mb-4">Browse by Style</p>
+                <h2 class="text-4xl font-serif text-white mb-6" style="font-family:'Playfair Display',serif;">Our
+                    Portfolio Gallery</h2>
+                <p class="text-gray-500 font-light max-w-lg mx-auto text-sm">Each event is a unique masterpiece. Filter
+                    by theme to find your perfect vision.</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div id="themes" class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+                <button class="filter-btn active" data-filter="all">All Themes</button>
+                <button class="filter-btn" data-filter="butterfly">🌸 Butterfly Garden</button>
+                <button class="filter-btn" data-filter="elegance">🖤 Dark Elegance</button>
+                <button class="filter-btn" data-filter="crimson">❤️ Crimson Romance</button>
+                <button class="filter-btn" data-filter="ballroom">🤍 Grand Ballroom</button>
+                <button class="filter-btn" data-filter="coral">🌺 Coral Blossom</button>
+                <button class="filter-btn" data-filter="gold">✨ Black &amp; Gold</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2" id="gallery-grid">
+
+                <!-- ===== Ã°Å¸Å’Â¸ BUTTERFLY GARDEN (photos 01-05) ===== -->
+                <div class="gallery-item reveal" data-theme="butterfly" onclick="openLightbox(this)">
+                    <img src="images/photo-01.png" alt="Pleated Columns with Pink Hydrangeas" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Fluted Pedestals</p><span
+                                class="theme-badge bg-pink-900/30 text-pink-300 mt-2">Butterfly Garden</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="butterfly" onclick="openLightbox(this)">
+                    <img src="images/photo-02.png" alt="Full Pelamin Setup with Floral Arch" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Floral Arch Pelamin</p><span
+                                class="theme-badge bg-pink-900/30 text-pink-300 mt-2">Butterfly Garden</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="butterfly" onclick="openLightbox(this)">
+                    <img src="images/photo-03.png" alt="Wide Angel Pelamin with LED Butterfly Wings" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">LED Butterfly Wings</p><span
+                                class="theme-badge bg-pink-900/30 text-pink-300 mt-2">Butterfly Garden</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="butterfly" onclick="openLightbox(this)">
+                    <img src="images/photo-04.png" alt="Aisle View with Ceremony Table" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Ceremony Aisle View</p><span
+                                class="theme-badge bg-pink-900/30 text-pink-300 mt-2">Butterfly Garden</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="butterfly" onclick="openLightbox(this)">
+                    <img src="images/photo-05.png" alt="Close-up Glowing LED Butterfly Wing" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">LED Butterfly Detail</p><span
+                                class="theme-badge bg-pink-900/30 text-pink-300 mt-2">Butterfly Garden</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Ã°Å¸â€“Â¤ DARK ELEGANCE (photos 06, 07, 13, 14, 16, 23) ===== -->
+                <div class="gallery-item reveal" data-theme="elegance" onclick="openLightbox(this)">
+                    <img src="images/photo-06.png" alt="Black Chair with White Hydrangea and Champagne Ribbon"
+                        loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Chair Floral Styling</p><span
+                                class="theme-badge bg-gray-700/50 text-gray-300 mt-2">Dark Elegance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="elegance" onclick="openLightbox(this)">
+                    <img src="images/photo-07.png" alt="White Hydrangea Flower Wall with Arabic Calligraphy"
+                        loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Flower Wall Backdrop</p><span
+                                class="theme-badge bg-gray-700/50 text-gray-300 mt-2">Dark Elegance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="elegance" onclick="openLightbox(this)">
+                    <img src="images/photo-13.png" alt="Bride at Ceremony Table with Flower Wall" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Ceremony Moment</p><span
+                                class="theme-badge bg-gray-700/50 text-gray-300 mt-2">Dark Elegance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="elegance" onclick="openLightbox(this)">
+                    <img src="images/photo-14.png" alt="Full Black and Champagne Ceremony Setup" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Full Setup View</p><span
+                                class="theme-badge bg-gray-700/50 text-gray-300 mt-2">Dark Elegance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="elegance" onclick="openLightbox(this)">
+                    <img src="images/photo-16.jpg" alt="Teal Velvet Backdrop Pelamin with Peach Floral Arch"
+                        loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Teal Velvet Pelamin</p><span
+                                class="theme-badge bg-gray-700/50 text-gray-300 mt-2">Dark Elegance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="elegance" onclick="openLightbox(this)">
+                    <img src="images/photo-23.jpg" alt="Dark Teal Curtain Full Ceremony Room" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Full Room View</p><span
+                                class="theme-badge bg-gray-700/50 text-gray-300 mt-2">Dark Elegance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Ã¢ÂÂ¤Ã¯Â¸Â CRIMSON ROMANCE (photos 11, 12, 18, 19, 39, 41, 42, 43) ===== -->
+                <div class="gallery-item reveal" data-theme="crimson" onclick="openLightbox(this)">
+                    <img src="images/photo-11.jpg" alt="Gold Candelabra with Crimson Blush Floral Arrangement"
+                        loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Gold Candelabra</p><span
+                                class="theme-badge bg-red-900/30 text-red-300 mt-2">Crimson Romance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="crimson" onclick="openLightbox(this)">
+                    <img src="images/photo-12.jpg" alt="Floral Entrance Archway with Hanging Wisteria" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Wisteria Entrance</p><span
+                                class="theme-badge bg-red-900/30 text-red-300 mt-2">Crimson Romance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="crimson" onclick="openLightbox(this)">
+                    <img src="images/photo-18.jpg" alt="Sweetheart Table with Candles and Burgundy Florals"
+                        loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Sweetheart Table</p><span
+                                class="theme-badge bg-red-900/30 text-red-300 mt-2">Crimson Romance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="crimson" onclick="openLightbox(this)">
+                    <img src="images/photo-19.jpg" alt="Corner Candelabra with Blush Burgundy Ground Florals"
+                        loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Corner Candelabra</p><span
+                                class="theme-badge bg-red-900/30 text-red-300 mt-2">Crimson Romance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="crimson" onclick="openLightbox(this)">
+                    <img src="images/photo-39.jpg" alt="Home Venue with Textured Gold Wall and Floral Arch"
+                        loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Home Venue Setup</p><span
+                                class="theme-badge bg-red-900/30 text-red-300 mt-2">Crimson Romance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="crimson" onclick="openLightbox(this)">
+                    <img src="images/photo-41.jpg" alt="Foyer Aisle with Wisteria Arch from Staircase" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Foyer Entrance Aisle</p><span
+                                class="theme-badge bg-red-900/30 text-red-300 mt-2">Crimson Romance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="crimson" onclick="openLightbox(this)">
+                    <img src="images/photo-42.jpg" alt="Home Venue Doorway Front with Wisteria and Florals"
+                        loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Floral Doorway</p><span
+                                class="theme-badge bg-red-900/30 text-red-300 mt-2">Crimson Romance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="crimson" onclick="openLightbox(this)">
+                    <img src="images/photo-43.jpg" alt="Home Venue Entrance Angle with Side Florals" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Side Floral Detail</p><span
+                                class="theme-badge bg-red-900/30 text-red-300 mt-2">Crimson Romance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Ã°Å¸Â¤Â GRAND BALLROOM (photos 08, 09, 10, 36, 40) ===== -->
+                <div class="gallery-item reveal" data-theme="ballroom" onclick="openLightbox(this)">
+                    <img src="images/photo-08.png" alt="Grand Ballroom Pelamin with Chandelier and Butterfly Wings"
+                        loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Grand Pelamin Stage</p><span
+                                class="theme-badge bg-blue-900/30 text-blue-200 mt-2">Grand Ballroom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="ballroom" onclick="openLightbox(this)">
+                    <img src="images/photo-09.png" alt="Red White Ballroom with LED Butterfly Wings" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Butterfly Wing Accent</p><span
+                                class="theme-badge bg-blue-900/30 text-blue-200 mt-2">Grand Ballroom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="ballroom" onclick="openLightbox(this)">
+                    <img src="images/photo-10.png" alt="Grand Ballroom Side Angle with Butterfly Neon Wing"
+                        loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Ballroom Side View</p><span
+                                class="theme-badge bg-blue-900/30 text-blue-200 mt-2">Grand Ballroom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="ballroom" onclick="openLightbox(this)">
+                    <img src="images/photo-36.jpg" alt="Staircase Entrance View Looking Down Aisle" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Staircase Entrance</p><span
+                                class="theme-badge bg-blue-900/30 text-blue-200 mt-2">Grand Ballroom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="ballroom" onclick="openLightbox(this)">
+                    <img src="images/photo-40.jpg" alt="Bird's Eye Ballroom View with Full Aisle" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Ballroom Aerial View</p><span
+                                class="theme-badge bg-blue-900/30 text-blue-200 mt-2">Grand Ballroom</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Ã°Å¸Å’Âº CORAL BLOSSOM (photos 15, 20, 22, 24, 26-35, 37, 38) ===== -->
+                <div class="gallery-item reveal" data-theme="coral" onclick="openLightbox(this)">
+                    <img src="images/photo-15.png" alt="Coral Blossom Pelamin with Red Orchids and Crystal Chandelier"
+                        loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Pelamin Full Setup</p><span
+                                class="theme-badge bg-orange-900/30 text-orange-300 mt-2">Coral Blossom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="coral" onclick="openLightbox(this)">
+                    <img src="images/photo-20.jpg" alt="Real Couple Seated on Coral Blossom Pelamin" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Real Couple</p><span
+                                class="theme-badge bg-orange-900/30 text-orange-300 mt-2">Coral Blossom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="coral" onclick="openLightbox(this)">
+                    <img src="images/photo-22.jpg" alt="Coral Blossom Pelamin Wide Front Shot" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Front Wide View</p><span
+                                class="theme-badge bg-orange-900/30 text-orange-300 mt-2">Coral Blossom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="coral" onclick="openLightbox(this)">
+                    <img src="images/photo-24.jpg" alt="Coral Blossom Pelamin Side Angle View" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Stage Side Angle</p><span
+                                class="theme-badge bg-orange-900/30 text-orange-300 mt-2">Coral Blossom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="coral" onclick="openLightbox(this)">
+                    <img src="images/photo-26.jpg" alt="Cinematic Bokeh Aisle Shot with Roses in Foreground"
+                        loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Cinematic Aisle</p><span
+                                class="theme-badge bg-orange-900/30 text-orange-300 mt-2">Coral Blossom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="coral" onclick="openLightbox(this)">
+                    <img src="images/photo-27.jpg" alt="Aisle Perspective with Gold Arch Chandelier Stands"
+                        loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Aisle Perspective</p><span
+                                class="theme-badge bg-orange-900/30 text-orange-300 mt-2">Coral Blossom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="coral" onclick="openLightbox(this)">
+                    <img src="images/photo-28.jpg" alt="Full Aisle with Multiple Gold Arch Chandelier Stands"
+                        loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Gold Arch Aisle</p><span
+                                class="theme-badge bg-orange-900/30 text-orange-300 mt-2">Coral Blossom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="coral" onclick="openLightbox(this)">
+                    <img src="images/photo-29.jpg" alt="Coral Pelamin Clean Front View with Pedestal Stand"
+                        loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Stage &amp; Pedestal</p><span
+                                class="theme-badge bg-orange-900/30 text-orange-300 mt-2">Coral Blossom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="coral" onclick="openLightbox(this)">
+                    <img src="images/photo-30.jpg" alt="Dramatic Aisle with Chandelier Stands and Florals"
+                        loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Dramatic Aisle</p><span
+                                class="theme-badge bg-orange-900/30 text-orange-300 mt-2">Coral Blossom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="coral" onclick="openLightbox(this)">
+                    <img src="images/photo-31.jpg" alt="Night Bokeh Aisle Crystal Chandelier Foreground" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Night Bokeh Shot</p><span
+                                class="theme-badge bg-orange-900/30 text-orange-300 mt-2">Coral Blossom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="coral" onclick="openLightbox(this)">
+                    <img src="images/photo-32.jpg" alt="Aisle Mid Distance with Crystal Chandelier Frame"
+                        loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Crystal Framed Aisle</p><span
+                                class="theme-badge bg-orange-900/30 text-orange-300 mt-2">Coral Blossom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="coral" onclick="openLightbox(this)">
+                    <img src="images/photo-33.jpg" alt="Low Angle Aisle with Crystal Chandelier" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Low Angle Aisle</p><span
+                                class="theme-badge bg-orange-900/30 text-orange-300 mt-2">Coral Blossom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="coral" onclick="openLightbox(this)">
+                    <img src="images/photo-34.jpg" alt="Coral Blossom Stage Side View with Pedestal Florals"
+                        loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Stage Side Detail</p><span
+                                class="theme-badge bg-orange-900/30 text-orange-300 mt-2">Coral Blossom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="coral" onclick="openLightbox(this)">
+                    <img src="images/photo-35.jpg" alt="Rose Foreground Low Angle Leading to Stage" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Rose Foreground</p><span
+                                class="theme-badge bg-orange-900/30 text-orange-300 mt-2">Coral Blossom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="coral" onclick="openLightbox(this)">
+                    <img src="images/photo-37.jpg" alt="Aisle Mid Ballroom View with Gold Arch Stands" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Ballroom Aisle View</p><span
+                                class="theme-badge bg-orange-900/30 text-orange-300 mt-2">Coral Blossom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="coral" onclick="openLightbox(this)">
+                    <img src="images/photo-38.jpg" alt="Crystal Chandelier Foreground Pelamin Distance" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Crystal Close-Up</p><span
+                                class="theme-badge bg-orange-900/30 text-orange-300 mt-2">Coral Blossom</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Ã¢Å“Â¨ BLACK & GOLD (photos 17, 21, 25) ===== -->
+                <div class="gallery-item reveal" data-theme="gold" onclick="openLightbox(this)">
+                    <img src="images/photo-17.jpg" alt="Full Banquet Hall with Black and Gold Chair Covers"
+                        loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Banquet Layout</p><span
+                                class="theme-badge bg-yellow-900/30 text-yellow-300 mt-2">Black &amp; Gold</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="gold" onclick="openLightbox(this)">
+                    <img src="images/photo-21.jpg" alt="Haz Pelamin Team Behind the Scenes Setup" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Behind the Scenes</p><span
+                                class="theme-badge bg-yellow-900/30 text-yellow-300 mt-2">Black &amp; Gold</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-theme="gold" onclick="openLightbox(this)">
+                    <img src="images/photo-25.jpg" alt="Black and Gold Ballroom Wide Angle" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text">
+                            <p class="font-serif italic text-sm">Ballroom Wide View</p><span
+                                class="theme-badge bg-yellow-900/30 text-yellow-300 mt-2">Black &amp; Gold</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+            <!-- Load More -->
+            <div class="text-center mt-12 reveal">
+                <a href="https://www.instagram.com/hazpelamin?utm_source=qr&igsh=dHRnd2d1eTM2cjdi" target="_blank"
+                    class="btn-gold px-10 py-4 text-xs tracking-widest inline-block">View Full Portfolio on
+                    Instagram</a>
+            </div>
+        </div>
+    </section>
+    <!-- ===== PARALLAX QUOTE BREAK ===== -->
+    <section class="parallax-quote py-32 relative"
+        style="background-image:url('images/photo-22.jpg')">
+        <div class="absolute inset-0 bg-[#121212]/80"></div>
+        <div class="relative z-10 text-center max-w-3xl mx-auto px-4 reveal">
+            <p class="text-2xl md:text-4xl font-serif italic text-white leading-relaxed"
+                style="font-family:'Playfair Display',serif;">"Every wedding is a reflection of a love story — we simply
+                write it in flowers."</p>
+            <div class="w-16 h-px bg-[#D4AF37] mx-auto mt-8"></div>
+            <p class="text-[#D4AF37] text-xs uppercase tracking-widest mt-4">— Haz Pelamin</p>
+        </div>
+    </section>
+
+    <!-- ===== OUR PROCESS WALKTHROUGH ===== -->
+    <section id="process" class="py-32 bg-[#0f0f0f]">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-20 reveal">
+                <p class="text-[#D4AF37] text-xs uppercase tracking-[0.3em] mb-4">How We Work</p>
+                <h2 class="text-4xl font-serif text-white" style="font-family:'Playfair Display',serif;">Our Creative
+                    Process</h2>
+            </div>
+
+            <div class="space-y-16 relative">
+                <!-- Step 1 -->
+                <div class="flex flex-col md:flex-row items-center gap-8 reveal-left">
+                    <div class="md:w-1/2 text-right">
+                        <span class="text-6xl font-serif text-[#D4AF37]/20"
+                            style="font-family:'Playfair Display',serif;">01</span>
+                        <h3 class="text-xl font-serif text-white mt-2 mb-3"
+                            style="font-family:'Playfair Display',serif;">Initial Consultation</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">We meet to understand your vision, budget, and
+                            dream aesthetic. Every detail matters — from your favourite colours to your venue's
+                            architecture.</p>
+                    </div>
+                    <div
+                        class="w-16 h-16 rounded-full border-2 border-[#D4AF37] flex items-center justify-center text-[#D4AF37] text-xl flex-shrink-0">
+                        🤝</div>
+                    <div class="md:w-1/2"></div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex flex-col md:flex-row items-center gap-8 reveal-right">
+                    <div class="md:w-1/2"></div>
+                    <div
+                        class="w-16 h-16 rounded-full border-2 border-[#D4AF37] flex items-center justify-center text-[#D4AF37] text-xl flex-shrink-0">
+                        🎨</div>
+                    <div class="md:w-1/2">
+                        <span class="text-6xl font-serif text-[#D4AF37]/20"
+                            style="font-family:'Playfair Display',serif;">02</span>
+                        <h3 class="text-xl font-serif text-white mt-2 mb-3"
+                            style="font-family:'Playfair Display',serif;">Concept Design</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Our stylists craft a bespoke mood board and
+                            layout blueprint. You will see your dream come alive before the big day through detailed 2D
+                            layouts and decor references.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex flex-col md:flex-row items-center gap-8 reveal-left">
+                    <div class="md:w-1/2 text-right">
+                        <span class="text-6xl font-serif text-[#D4AF37]/20"
+                            style="font-family:'Playfair Display',serif;">03</span>
+                        <h3 class="text-xl font-serif text-white mt-2 mb-3"
+                            style="font-family:'Playfair Display',serif;">Artisan Production</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Our skilled craftsmen hand-assemble every
+                            floral arrangement, drape, and prop. Premium materials sourced locally and internationally
+                            ensure lasting beauty.</p>
+                    </div>
+                    <div
+                        class="w-16 h-16 rounded-full border-2 border-[#D4AF37] flex items-center justify-center text-[#D4AF37] text-xl flex-shrink-0">
+                        ✂️</div>
+                    <div class="md:w-1/2"></div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="flex flex-col md:flex-row items-center gap-8 reveal-right">
+                    <div class="md:w-1/2"></div>
+                    <div
+                        class="w-16 h-16 rounded-full border-2 border-[#D4AF37] flex items-center justify-center text-[#D4AF37] text-xl flex-shrink-0">
+                        🏗️</div>
+                    <div class="md:w-1/2">
+                        <span class="text-6xl font-serif text-[#D4AF37]/20"
+                            style="font-family:'Playfair Display',serif;">04</span>
+                        <h3 class="text-xl font-serif text-white mt-2 mb-3"
+                            style="font-family:'Playfair Display',serif;">Venue Transformation</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Our full team arrives at your venue and
+                            transforms the space with military precision. Every stem, every drape, every light — placed
+                            with intention.</p>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="flex flex-col md:flex-row items-center gap-8 reveal-left">
+                    <div class="md:w-1/2 text-right">
+                        <span class="text-6xl font-serif text-[#D4AF37]/20"
+                            style="font-family:'Playfair Display',serif;">05</span>
+                        <h3 class="text-xl font-serif text-white mt-2 mb-3"
+                            style="font-family:'Playfair Display',serif;">Your Perfect Day</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">The moment you walk in, the room takes your
+                            breath away. We remain on standby throughout your celebration to ensure everything is
+                            flawless.</p>
+                    </div>
+                    <div
+                        class="w-16 h-16 rounded-full border-2 border-[#D4AF37] flex items-center justify-center text-[#D4AF37] text-xl flex-shrink-0">
+                        💍</div>
+                    <div class="md:w-1/2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== REAL COUPLES ===== -->
+    <section class="py-24 bg-[#121212]">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <p class="text-[#D4AF37] text-xs uppercase tracking-[0.3em] mb-4">Love Stories We Crafted</p>
+                <h2 class="text-4xl font-serif text-white" style="font-family:'Playfair Display',serif;">Real Moments,
+                    Real Joy</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div
+                    class="reveal bg-[#1a1a1a] border border-[#333] p-8 hover:border-[#D4AF37] transition-colors group">
+                    <p class="text-gray-400 font-light italic text-sm leading-relaxed mb-6">"Haz Pelamin transformed our
+                        venue beyond imagination. The butterfly LED wings were everyone's favourite."</p>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-10 h-10 rounded-full bg-[#D4AF37]/20 flex items-center justify-center text-[#D4AF37] text-xs font-serif">
+                            AF</div>
+                        <div>
+                            <p class="text-white text-sm font-serif" style="font-family:'Playfair Display',serif;">Ali
+                                &amp; Fatimah</p>
+                            <p class="text-gray-600 text-xs">March 2026 Ã‚Â· Butterfly Garden</p>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="reveal bg-[#1a1a1a] border border-[#333] p-8 hover:border-[#D4AF37] transition-colors group">
+                    <p class="text-gray-400 font-light italic text-sm leading-relaxed mb-6">"The Crimson Romance theme
+                        was exactly what we dreamed of. Every single flower was perfect."</p>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-10 h-10 rounded-full bg-[#D4AF37]/20 flex items-center justify-center text-[#D4AF37] text-xs font-serif">
+                            SR</div>
+                        <div>
+                            <p class="text-white text-sm font-serif" style="font-family:'Playfair Display',serif;">Siti
+                                &amp; Rahim</p>
+                            <p class="text-gray-600 text-xs">January 2026 Ã‚Â· Crimson Romance</p>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="reveal bg-[#1a1a1a] border border-[#333] p-8 hover:border-[#D4AF37] transition-colors group">
+                    <p class="text-gray-400 font-light italic text-sm leading-relaxed mb-6">"Professional, punctual, and
+                        perfectionists. From setup to teardown Ã¢â‚¬â€ everything was seamless."</p>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-10 h-10 rounded-full bg-[#D4AF37]/20 flex items-center justify-center text-[#D4AF37] text-xs font-serif">
+                            JL</div>
+                        <div>
+                            <p class="text-white text-sm font-serif" style="font-family:'Playfair Display',serif;">John
+                                &amp; Laila</p>
+                            <p class="text-gray-600 text-xs">November 2025 Ã‚Â· Grand Ballroom</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== INSTAGRAM FEED ===== -->
+    <section id="journal" class="py-24 bg-[#0f0f0f] border-t border-[#222]">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <p class="text-[#D4AF37] text-xs uppercase tracking-[0.3em] mb-4">Follow Our Story</p>
+                <h2 class="text-2xl font-serif text-white mb-2" style="font-family:'Playfair Display',serif;">Curated
+                    Moments from <span class="text-[#D4AF37] italic">@hazpelamin</span></h2>
+                <a href="https://www.instagram.com/hazpelamin?utm_source=qr&igsh=dHRnd2d1eTM2cjdi" target="_blank"
+                    class="text-xs text-gray-500 uppercase tracking-widest hover:text-white transition-colors">View
+                    Profile Ã¢â€ â€”</a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                <a href="https://www.instagram.com/hazpelamin?utm_source=qr&igsh=dHRnd2d1eTM2cjdi" target="_blank"
+                    class="gallery-item" style="aspect-ratio:1">
+                    <img src="images/photo-30.jpg" alt="Dramatic Aisle" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text"><span class="text-white font-serif italic text-sm">Real Wedding</span></div>
+                    </div>
+                </a>
+                <a href="https://www.instagram.com/hazpelamin?utm_source=qr&igsh=dHRnd2d1eTM2cjdi" target="_blank"
+                    class="gallery-item" style="aspect-ratio:1">
+                    <img src="images/photo-20.jpg" alt="Real Couple" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text"><span class="text-white font-serif italic text-sm">Real Couple</span></div>
+                    </div>
+                </a>
+                <a href="https://www.instagram.com/hazpelamin?utm_source=qr&igsh=dHRnd2d1eTM2cjdi" target="_blank"
+                    class="gallery-item" style="aspect-ratio:1">
+                    <img src="images/photo-21.jpg" alt="Behind the Scenes" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text"><span class="text-white font-serif italic text-sm">Behind the Scenes</span></div>
+                    </div>
+                </a>
+                <a href="https://www.instagram.com/hazpelamin?utm_source=qr&igsh=dHRnd2d1eTM2cjdi" target="_blank"
+                    class="gallery-item" style="aspect-ratio:1">
+                    <img src="images/photo-03.png" alt="Butterfly Garden Setup" loading="lazy">
+                    <div class="overlay">
+                        <div class="overlay-text"><span class="text-white font-serif italic text-sm">Floral Art</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <section class="py-32 bg-[#121212] text-center reveal">
+        <div class="max-w-2xl mx-auto px-4">
+            <p class="text-[#D4AF37] text-xs uppercase tracking-[0.3em] mb-6">Begin Your Story</p>
+            <h2 class="text-4xl font-serif text-white mb-8" style="font-family:'Playfair Display',serif;">Ready to Plan
+                Your Dream Wedding?</h2>
+            <p class="text-gray-500 font-light mb-10 text-sm">Let us turn your vision into an unforgettable reality.
+                Contact us today for a complimentary consultation.</p>
+            <a href="https://wa.me/message/7575W2QSAYUNE1" target="_blank"
+                class="btn-gold px-12 py-4 text-xs tracking-widest inline-block">Start a Conversation</a>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-[#0f0f0f] border-t border-[#D4AF37]/20 py-16">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col items-center">
+            <span class="text-3xl font-serif text-[#D4AF37] tracking-widest mb-2"
+                style="font-family:'Playfair Display',serif;">HAZ PELAMIN</span>
+            <p class="text-gray-600 text-xs mb-8 tracking-wider">Penang, Malaysia</p>
+            <div class="flex space-x-8 mb-8">
+                <a href="https://www.instagram.com/hazpelamin?utm_source=qr&igsh=dHRnd2d1eTM2cjdi" target="_blank"
+                    class="text-gray-500 hover:text-[#D4AF37] text-xs uppercase tracking-widest transition-colors">Instagram</a>
+                <a href="https://wa.me/message/7575W2QSAYUNE1" target="_blank"
+                    class="text-gray-500 hover:text-[#D4AF37] text-xs uppercase tracking-widest transition-colors">WhatsApp</a>
+                <a href="https://wa.me/message/7575W2QSAYUNE1" target="_blank"
+                    class="text-gray-500 hover:text-[#D4AF37] text-xs uppercase tracking-widest transition-colors">Contact</a>
+                <a href="login.html"
+                    class="text-gray-500 hover:text-[#D4AF37] text-xs uppercase tracking-widest transition-colors">Admin</a>
+            </div>
+            <p class="text-gray-700 text-xs tracking-wider">&copy; 2026 Haz Pelamin Decor. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ===== LIGHTBOX MODAL ===== -->
+    <div id="lightbox" onclick="closeLightboxOnBg(event)">
+        <button id="lb-close" onclick="closeLightbox()">&times;</button>
+        <button class="lb-nav" id="lb-prev" onclick="lightboxNav(-1)">&#8249;</button>
+        <div>
+            <img id="lightbox-img" src="" alt="">
+            <p id="lightbox-caption"></p>
+        </div>
+        <button class="lb-nav" id="lb-next" onclick="lightboxNav(1)">&#8250;</button>
+    </div>
+
+
+    <script src="script.js"></script>
+    <script>
+        // ===== MOBILE MENU =====
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('open');
+        });
+
+        // ===== NAVBAR SCROLL EFFECT =====
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 80) {
+                nav.style.background = 'rgba(18,18,18,0.97)';
+                nav.style.borderBottom = '1px solid rgba(212,175,55,0.2)';
+                nav.style.backdropFilter = 'blur(10px)';
+            } else {
+                nav.style.background = 'transparent';
+                nav.style.borderBottom = 'none';
+            }
+        });
+
+        // ===== HERO SLIDER =====
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.slide-dot');
+
+        function goToSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        setInterval(() => goToSlide(currentSlide + 1), 5000);
+
+        // ===== SCROLL REVEAL =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    // Trigger stat counting on first reveal
+                    if (e.target.querySelector && e.target.querySelector('[data-target]')) {
+                        startCounting();
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+        // ===== STAT COUNTER =====
+        let counted = false;
+        function startCounting() {
+            if (counted) return;
+            counted = true;
+            document.querySelectorAll('[data-target]').forEach(el => {
+                const target = parseInt(el.getAttribute('data-target'));
+                const suffix = el.closest('.text-center').querySelector('p').textContent.includes('%') ? '+' : '+';
+                let current = 0;
+                const step = Math.ceil(target / 60);
+                const interval = setInterval(() => {
+                    current = Math.min(current + step, target);
+                    el.textContent = current + '+';
+                    if (el.closest('.text-center').querySelector('p').textContent.includes('%')) el.textContent = current + '%';
+                    if (current >= target) clearInterval(interval);
+                }, 30);
+            });
+        }
+
+        // Also trigger counting when stats section is visible
+        const statsSection = document.querySelector('[data-target]')?.closest('section');
+        if (statsSection) {
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(e => { if (e.isIntersecting) startCounting(); });
+            }, { threshold: 0.3 });
+            statsObserver.observe(statsSection);
+        }
+
+        // ===== GALLERY FILTER =====
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const filter = this.getAttribute('data-filter');
+                document.querySelectorAll('.gallery-item[data-theme]').forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-theme') === filter) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // ===== LIGHTBOX =====
+        let galleryItems = [];
+        let currentLbIndex = 0;
+
+        function buildGalleryIndex() {
+            galleryItems = Array.from(document.querySelectorAll('.gallery-item[data-theme]'));
+        }
+
+        function openLightbox(el) {
+            buildGalleryIndex();
+            const img = el.querySelector('img');
+            currentLbIndex = galleryItems.indexOf(el);
+            document.getElementById('lightbox-img').src = img.src.replace('w=800', 'w=1600');
+            document.getElementById('lightbox-img').alt = img.alt;
+            document.getElementById('lightbox-caption').textContent = img.alt;
+            document.getElementById('lightbox').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function closeLightboxOnBg(e) {
+            if (e.target === document.getElementById('lightbox')) closeLightbox();
+        }
+
+        function lightboxNav(dir) {
+            const visibleItems = galleryItems.filter(i => !i.classList.contains('hidden'));
+            const idx = visibleItems.indexOf(galleryItems[currentLbIndex]);
+            const newIdx = (idx + dir + visibleItems.length) % visibleItems.length;
+            const newItem = visibleItems[newIdx];
+            currentLbIndex = galleryItems.indexOf(newItem);
+            const img = newItem.querySelector('img');
+            document.getElementById('lightbox-img').src = img.src.replace('w=800', 'w=1600');
+            document.getElementById('lightbox-caption').textContent = img.alt;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('lightbox').classList.contains('open')) {
+                if (e.key === 'ArrowLeft') lightboxNav(-1);
+                if (e.key === 'ArrowRight') lightboxNav(1);
+                if (e.key === 'Escape') closeLightbox();
+            }
+        });
+    </script>
+</body>
+
+</html>
+

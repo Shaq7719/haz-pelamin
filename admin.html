@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Panel - Haz Pelamin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js"></script>
+    <script>
+        // AUTHENTICATION CHECK
+        if (!State.checkAuth()) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+
+<body class="bg-[#121212] flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-72 bg-[#1A1A1A] border-r border-[#333] hidden md:flex flex-col">
+        <div class="h-20 flex items-center justify-center border-b border-[#333]">
+            <span class="text-xl font-serif text-[#D4AF37] tracking-widest">HAZ PELAMIN</span>
+        </div>
+        <div class="p-6">
+            <p class="text-xs text-gray-500 uppercase tracking-widest mb-4">Administration</p>
+            <nav class="space-y-2">
+                <a href="#"
+                    class="flex items-center px-4 py-3 bg-[#252525] text-white border-l-2 border-[#D4AF37] group transition-all">
+                    <span class="text-xs uppercase tracking-wider font-medium">Project Dashboard</span>
+                </a>
+                <a href="#"
+                    class="flex items-center px-4 py-3 text-gray-400 hover:bg-[#252525] hover:text-[#D4AF37] group transition-all">
+                    <span class="text-xs uppercase tracking-wider font-medium">Client Directory</span>
+                </a>
+                <a href="#"
+                    class="flex items-center px-4 py-3 text-gray-400 hover:bg-[#252525] hover:text-[#D4AF37] group transition-all">
+                    <span class="text-xs uppercase tracking-wider font-medium">Settings</span>
+                </a>
+            </nav>
+        </div>
+        <div class="mt-auto p-6 border-t border-[#333]">
+            <button onclick="State.logout()"
+                class="w-full text-left text-xs text-gray-500 hover:text-red-400 uppercase tracking-widest transition-colors flex items-center">
+                <span class="mr-2">Log Out</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto bg-[#121212]">
+        <div class="py-10 px-12">
+            <div class="flex justify-between items-center mb-12 border-b border-[#333] pb-6">
+                <div>
+                    <h1 class="text-3xl font-serif text-white tracking-wide">Project Overview</h1>
+                    <p class="text-gray-500 text-xs uppercase tracking-widest mt-2">Managing Active Client Engagements
+                    </p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div
+                        class="w-8 h-8 rounded-full bg-[#D4AF37] flex items-center justify-center text-black font-bold text-xs">
+                        HP</div>
+                    <span class="text-sm text-gray-400">Admin</span>
+                </div>
+            </div>
+
+            <!-- AI Insights Panel -->
+            <div id="ai-insights-container" class="mb-12 animate-fade-in">
+                <!-- Injected via script.js -->
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div
+                    class="bg-[#1A1A1A] p-6 border border-[#333] relative overflow-hidden group hover:border-[#D4AF37] transition-colors">
+                    <dt class="text-xs text-gray-500 uppercase tracking-widest mb-2">Pending Inquiries</dt>
+                    <dd class="text-4xl font-serif text-white">1</dd>
+                    <div
+                        class="absolute -right-6 -bottom-6 w-24 h-24 bg-[#D4AF37] rounded-full opacity-5 group-hover:opacity-10 transition-opacity">
+                    </div>
+                </div>
+                <div
+                    class="bg-[#1A1A1A] p-6 border border-[#333] relative overflow-hidden group hover:border-[#D4AF37] transition-colors">
+                    <dt class="text-xs text-gray-500 uppercase tracking-widest mb-2">In Design Phase</dt>
+                    <dd class="text-4xl font-serif text-[#D4AF37]">1</dd>
+                    <div
+                        class="absolute -right-6 -bottom-6 w-24 h-24 bg-[#D4AF37] rounded-full opacity-5 group-hover:opacity-10 transition-opacity">
+                    </div>
+                </div>
+                <div
+                    class="bg-[#1A1A1A] p-6 border border-[#333] relative overflow-hidden group hover:border-[#D4AF37] transition-colors">
+                    <dt class="text-xs text-gray-500 uppercase tracking-widest mb-2">Successfully Executed</dt>
+                    <dd class="text-4xl font-serif text-[#FDFBF7]">1</dd>
+                    <div
+                        class="absolute -right-6 -bottom-6 w-24 h-24 bg-[#D4AF37] rounded-full opacity-5 group-hover:opacity-10 transition-opacity">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client Workflow Board -->
+            <div class="bg-[#1A1A1A] border border-[#333] p-8 min-h-[500px]">
+                <h2 class="text-lg font-serif text-white mb-8 border-b border-[#333] pb-4 inline-block pr-10">Client
+                    Workflow Status</h2>
+
+                <div id="orders-container" class="space-y-6">
+                    <!-- Orders Injected Here -->
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Init Orders Render
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof UI !== 'undefined' && typeof UI.renderOrders === 'function') {
+                UI.renderOrders('orders-container');
+                AI.renderInsights(); // Init AI Panel
+            } else {
+                console.error("UI Module failed to load.");
+            }
+        });
+    </script>
+</body>
+
+</html>

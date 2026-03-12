@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Private Access - Haz Pelamin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-[#121212] min-h-screen flex items-center justify-center relative overflow-hidden">
+
+    <!-- Sophisticated Background Elements -->
+    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')] opacity-30">
+    </div>
+    <div
+        class="absolute w-[500px] h-[500px] bg-[#D4AF37] rounded-full blur-[150px] opacity-[0.05] top-[-100px] left-[-100px]">
+    </div>
+
+    <!-- Login Card -->
+    <div
+        class="relative luxury-card p-12 w-full max-w-md bg-[#1a1a1a] shadow-2xl border border-[#333] z-10 animate-fade-in">
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-serif text-[#D4AF37] tracking-widest mb-2 uppercase">HAZ PELAMIN</h1>
+            <p class="text-xs text-gray-500 tracking-[0.2em] font-light uppercase">For Administrative Personnel Only</p>
+            <div class="w-12 h-px bg-[#D4AF37] mx-auto mt-6"></div>
+        </div>
+
+        <form id="loginForm" class="space-y-8">
+            <div class="relative group">
+                <input type="email" id="email" required
+                    class="block w-full bg-transparent border-b border-gray-700 py-3 text-[#FDFBF7] placeholder-gray-600 focus:outline-none focus:border-[#D4AF37] transition-all font-light tracking-wide text-sm"
+                    placeholder="Enter Access ID">
+                <label for="email"
+                    class="absolute left-0 -top-3.5 text-xs text-[#D4AF37] opacity-0 group-focus-within:opacity-100 transition-opacity uppercase tracking-widest">Email
+                    Address</label>
+            </div>
+
+            <div class="relative group">
+                <input type="password" id="password" required
+                    class="block w-full bg-transparent border-b border-gray-700 py-3 text-[#FDFBF7] placeholder-gray-600 focus:outline-none focus:border-[#D4AF37] transition-all font-light tracking-wide text-sm"
+                    placeholder="Enter Passkey">
+                <label for="password"
+                    class="absolute left-0 -top-3.5 text-xs text-[#D4AF37] opacity-0 group-focus-within:opacity-100 transition-opacity uppercase tracking-widest">Password</label>
+            </div>
+
+            <div id="error-msg" class="text-red-400 text-xs italic hidden text-center tracking-wide font-serif">
+                Access Denied. Credentials Invalid.
+            </div>
+
+            <div>
+                <button type="submit"
+                    class="w-full btn-gold hover:text-white transition-colors py-4 text-xs font-bold tracking-[0.2em]">
+                    Verify Identity
+                </button>
+            </div>
+        </form>
+
+        <div class="mt-8 text-center">
+            <a href="index.html"
+                class="text-[10px] uppercase tracking-widest text-gray-600 hover:text-[#D4AF37] transition-colors border-b border-transparent hover:border-[#D4AF37] pb-1">Return
+                to Main Site</a>
+        </div>
+    </div>
+
+    <!-- Logic Script -->
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            if (typeof State === 'undefined') {
+                alert('ERROR: System failure. Logic module not loaded.');
+                return;
+            }
+
+            try {
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                const btn = this.querySelector('button');
+                const originalText = btn.innerHTML;
+
+                btn.innerHTML = 'AUTHENTICATING...';
+                btn.style.opacity = '0.7';
+
+                setTimeout(() => {
+                    if (State.login(email, password)) {
+                        btn.innerHTML = 'ACCESS GRANTED';
+                        btn.style.borderColor = '#4CAF50';
+                        btn.style.color = '#4CAF50';
+                        window.location.assign('admin.html');
+                    } else {
+                        const error = document.getElementById('error-msg');
+                        error.classList.remove('hidden');
+                        btn.innerHTML = originalText;
+                        btn.style.opacity = '1';
+                    }
+                }, 800);
+            } catch (err) {
+                console.error(err);
+            }
+        });
+    </script>
+</body>
+
+</html>
